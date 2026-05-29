@@ -1,0 +1,17 @@
+/vendor
+/node_modules
+/.env
+.env
+public/storage
+
+
+/bootstrap/cache/*
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/framework/testing/*
+/storage/logs/*
+
+/.idea/
+/.vscode/
+composer.phar

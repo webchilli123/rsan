@@ -1,0 +1,6 @@
+Query,Time-In-MilliSeconds
+select * from `sessions` where `id` = 'qifiKce4lZtMVHMPeWaaRsiBBsT43EAIdm0M12Lf' limit 1, 0.56
+select * from `users` where `id` = '1' limit 1, 0.56
+select * from `parties` where `parties`.`id` = '4' limit 1, 1.06
+select * from `cities` where `cities`.`id` in (1), 0.62
+select * from `states` where `states`.`id` in (1), 0.47
