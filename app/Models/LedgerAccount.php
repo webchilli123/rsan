@@ -81,21 +81,25 @@ class LedgerAccount extends BaseModel
 
         if ($this->type == self::TYPE_PARTY)
         {
-            if (!isset($this->party->name))
+            if (isset($this->party->name))
             {
-                throw_exception("party->name is not set");
-
+                $name = $this->party->name;
             }
-            $name = $this->party->name;
+            else
+            {
+                $name = '';
+            }
         }
         else if ($this->type == self::TYPE_EMPLOYEE)
         {
-            if (!isset($this->employee->name))
+            if (isset($this->employee->name))
             {
-                throw_exception("employee->name is not set");
+                $name = $this->employee->name;
             }
-
-            $name = $this->employee->name;
+            else
+            {
+                $name = '';
+            }
         }
 
         return $name;
