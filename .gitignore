@@ -3,6 +3,7 @@
 /.env
 .env
 public/storage
+public/files/SqlLog
 
 
 /bootstrap/cache/*

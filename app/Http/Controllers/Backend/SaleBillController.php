@@ -139,7 +139,7 @@ class SaleBillController extends BackendController
     {
         return [
             'party_id' => ['required'],
-            'warehouse_id' => ['required'],
+            'warehouse_id' => ['nullable'],
             // 'challan_type' => ['required'],
             'bill_date' => ['required'],
             'reference_no' => [],
@@ -400,12 +400,14 @@ class SaleBillController extends BackendController
                 $weight_diff = $new_weight_qty - $old_weight_qty;
 
                 // if ($diff != 0 || $weight_diff != 0) {
-                if ($weight_diff != 0) {
+                if ($weight_diff != 0 && $warehouse_id) {
                     WarehouseStock::updateQty(
                         $warehouse_id,
                         $bill_item->item_id,
-                        // -$diff,
-                        -$weight_diff
+                        -$weight_diff,
+                        null,
+                        false,
+                        false
                     );
                 }
 
@@ -416,12 +418,16 @@ class SaleBillController extends BackendController
                 $saleBillItem->fill($arr);
                 $bill_item = $model->saleBillItem()->save($saleBillItem);
 
-                WarehouseStock::updateQty(
-                    $warehouse_id,
-                    $bill_item->item_id,
-                    // -$arr['qty'],
-                    -$arr['weight_qty']
-                );
+                if ($warehouse_id) {
+                    WarehouseStock::updateQty(
+                        $warehouse_id,
+                        $bill_item->item_id,
+                        -$arr['weight_qty'],
+                        null,
+                        false,
+                        false
+                    );
+                }
             }
         }
 
@@ -433,13 +439,16 @@ class SaleBillController extends BackendController
 
             foreach ($not_saved_bill_items as $not_saved_bill_item) {
 
-                WarehouseStock::updateQty(
-                    $warehouse_id,
-                    $not_saved_bill_item->item_id,
-                    // $not_saved_list[$not_saved_bill_item->id],
-                    // $not_saved_bill_item->qty,
-                    $not_saved_bill_item->weight_qty
-                );
+                if ($warehouse_id) {
+                    WarehouseStock::updateQty(
+                        $warehouse_id,
+                        $not_saved_bill_item->item_id,
+                        $not_saved_bill_item->weight_qty,
+                        null,
+                        false,
+                        false
+                    );
+                }
 
                 $not_saved_bill_item->delete();
             }
@@ -523,12 +532,13 @@ class SaleBillController extends BackendController
         $saleBillItems = SaleBillItem::whereIn('id', $sale_bill_id_list)->get();
 
         foreach ($saleBillItems as $item) {
-            WarehouseStock::updateQty(
-                $model->warehouse_id,
-                $item->item_id,
-                $item->qty,
-                $item->weight_qty,
-            );
+            if ($model->warehouse_id) {
+                WarehouseStock::updateQty(
+                    $model->warehouse_id,
+                    $item->item_id,
+                    $item->weight_qty,
+                );
+            }
         }
 
         return $this->_destroy($model);

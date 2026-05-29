@@ -92,19 +92,13 @@
                     </div>
                 </div> --}}
                 <div class="row mb-3">
-                    <div class="col-md-3 mb-2">
+                    <div class="col-md-4 mb-2">
                         <div class="form-group">
                             <x-Inputs.drop-down id="party_id" name="party_id" label="Party" :list="$partyList"
                                 :value="$model->party_id" class="form-control select2" :mandatory="true" />
                         </div>
                     </div>
-                    <div class="col-md-3 mb-2">
-                        <div class="form-group">
-                            <x-Inputs.drop-down id="warehouse_id" name="warehouse_id" label="Warehouse" :list="$warehouseList"
-                                :value="$model->warehouse_id" class="form-control select2" :mandatory="true" />
-                        </div>
-                    </div>
-                    <div class="col-md-3 mb-2">
+                    <div class="col-md-4 mb-2">
                         <div class="form-group">
                             @if ($model->bill_date)
                                 <x-Inputs.text-field name="bill_date" class="form-control date-picker" label="Bill Date"
@@ -115,7 +109,7 @@
                             @endif
                         </div>
                     </div>
-                    <div class="col-md-3 mb-2">
+                    <div class="col-md-4 mb-2">
                         <div class="form-group">
                             <x-Inputs.text-field name="reference_no" label="Reference No." :value="$model->reference_no"
                                 autocomplete="off" />

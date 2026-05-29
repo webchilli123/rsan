@@ -111,7 +111,7 @@ class WarehouseStock extends BaseModel
     //     }
     // }
 
-    public static function updateQty($warehouse_id, $item_id, $weight, $price = null, $isOpening = false)
+    public static function updateQty($warehouse_id, $item_id, $weight, $price = null, $isOpening = false, $checkAvailability = true)
     {
         $model = self::where("warehouse_id", $warehouse_id)
             ->where("item_id", $item_id)
@@ -131,7 +131,15 @@ class WarehouseStock extends BaseModel
             $item_name = Item::findOrFail($item_id)->getDisplayName();
 
             if (!$model) {
-                throw new Exception("Warehouse $ware_house_name have no any Item $item_name");
+                if ($checkAvailability) {
+                    throw new Exception("Warehouse $ware_house_name have no any Item $item_name");
+                } else {
+                    $model = new WarehouseStock();
+                    $model->warehouse_id = $warehouse_id;
+                    $model->item_id = $item_id;
+                    $model->weight_qty = 0;
+                    $model->price = $price ?? 0;
+                }
             }
 
             $available_qty = $model->getAvailabilitQty();
@@ -140,7 +148,7 @@ class WarehouseStock extends BaseModel
             //     throw new Exception("Warehouse $ware_house_name has $available_qty qty of $item_name");
             // }
 
-            if ($available_qty < abs($weight)) {
+            if ($checkAvailability && $available_qty < abs($weight)) {
                 throw new Exception("Warehouse $ware_house_name has $available_qty qty of $item_name");
             }
 
